@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordle Solver</title>
+  <meta name="description" content="An entropy-based Wordle solver: each guess is the one whose colours are expected to tell us the most. Watch it solve, or use it on today's puzzle.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1>Wordle Solver</h1>
+      <p class="sub">Each guess is the one whose colours are expected to tell us the most, measured in bits. Every bit halves the answers left.</p>
+    </div>
+    <a class="code-link" href="https://github.com/himeshahuja/wordle-solver" target="_blank" rel="noreferrer">Code</a>
+  </header>
+
+  <main class="layout">
+    <section class="play" aria-label="Board">
+      <div class="modes" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" id="tab-watch" aria-selected="true" aria-controls="watch-controls">Watch it solve</button>
+        <button type="button" role="tab" id="tab-solve" aria-selected="false" aria-controls="solve-controls">Solve yours</button>
+      </div>
+
+      <form class="controls" id="watch-controls" autocomplete="off">
+        <label class="field">
+          <span>Answer</span>
+          <input id="answer" class="word-input" maxlength="5" spellcheck="false" autocapitalize="off" aria-describedby="status">
+        </label>
+        <button type="button" id="random" class="btn">Random</button>
+        <button type="submit" id="go" class="btn btn--primary">Solve it</button>
+      </form>
+
+      <form class="controls" id="solve-controls" autocomplete="off" hidden>
+        <label class="field">
+          <span>Your guess</span>
+          <input id="guess" class="word-input" maxlength="5" spellcheck="false" autocapitalize="off" aria-describedby="hint">
+        </label>
+        <button type="submit" id="enter" class="btn btn--primary">Enter</button>
+        <button type="button" id="undo" class="btn">Undo</button>
+        <button type="button" id="reset" class="btn">Start over</button>
+      </form>
+      <p class="hint" id="hint" hidden>Type the word you played, then tap each tile until it matches your colours.</p>
+
+      <ol class="board" id="board" aria-label="Guesses"></ol>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="panel" aria-label="What the solver sees">
+      <div class="left">
+        <p class="left__n"><b id="left-n">2,309</b> <span id="left-label">answers left</span></p>
+        <p class="muted" id="left-bits"></p>
+      </div>
+
+      <div>
+        <p class="label">Best next guesses</p>
+        <table class="ranks" id="ranks">
+          <thead><tr><th scope="col">Guess</th><th scope="col">Bits</th><th scope="col">Could be it</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div>
+        <p class="label" id="split-title"></p>
+        <canvas id="split" class="chart" role="img" aria-labelledby="split-note"></canvas>
+        <p class="note" id="split-note"></p>
+      </div>
+
+      <div>
+        <p class="label" id="words-title">Still possible</p>
+        <ul class="words" id="words"></ul>
+      </div>
+
+      <div class="bench">
+        <button type="button" id="bench" class="btn">Test on every answer</button>
+        <div class="progress" id="bench-progress" hidden><i></i></div>
+        <div id="bench-out" hidden>
+          <ol class="hist" id="hist"></ol>
+          <p class="note" id="bench-note"></p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
