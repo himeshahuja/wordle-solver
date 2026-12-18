@@ -2,7 +2,7 @@
 // ANSWERS: the 2309 words that can be the day's answer.
 // OTHERS: the 10644 further words accepted as guesses but never the answer.
 
-const split = (s) => s.trim().split(/\s+/);
+const split = (s: string) => s.trim().split(/\s+/);
 
 export const ANSWERS = split(`
 aback abase abate abbey abbot abhor abide abled abode abort about above abuse abyss acorn acrid
