@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { Game } from './app/Game';
 import { Board } from './components/Board';
 import { Panel } from './components/Panel';
+import { Button, Paper } from './design';
 
 export default function App() {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
@@ -24,9 +25,10 @@ export default function App() {
   };
 
   return (
-    <>
+    <Paper>
       <header className="bar">
         <div>
+          <p className="label"><span className="label__mark" />Information theory</p>
           <h1>Wordle Solver</h1>
           <p className="sub">Each guess is the one whose colours are expected to tell us the most, measured in bits. Every bit halves the answers left.</p>
         </div>
@@ -43,24 +45,24 @@ export default function App() {
           {!solve ? (
             <form className="controls" autoComplete="off" onSubmit={(e) => { e.preventDefault(); game.submitAnswer(); }}>
               <label className="field">
-                <span>Answer</span>
+                <span className="label">Answer</span>
                 <input className="word-input" maxLength={5} spellCheck={false} autoCapitalize="off" aria-describedby="status"
                   value={game.answerInput} onChange={(e) => game.typeAnswer(e.target.value)} />
               </label>
-              <button type="button" className="btn" onClick={() => game.random()}>Random</button>
-              <button type="submit" className="btn btn--primary">Solve it</button>
+              <Button type="button" variant="secondary" onClick={() => game.random()}>Random</Button>
+              <Button type="submit">Solve it</Button>
             </form>
           ) : (
             <>
               <form className="controls" autoComplete="off" onSubmit={(e) => { e.preventDefault(); game.enter(); }}>
                 <label className="field">
-                  <span>Your guess</span>
+                  <span className="label">Your guess</span>
                   <input ref={guessRef} className="word-input" maxLength={5} spellCheck={false} autoCapitalize="off" aria-describedby="hint"
                     value={game.guessInput} onChange={(e) => game.typeGuess(e.target.value)} />
                 </label>
-                <button type="submit" className="btn btn--primary">Enter</button>
-                <button type="button" className="btn" onClick={() => game.undo()}>Undo</button>
-                <button type="button" className="btn" onClick={() => game.startOver()}>Start over</button>
+                <Button type="submit">Enter</Button>
+                <Button type="button" variant="secondary" onClick={() => game.undo()}>Undo</Button>
+                <Button type="button" variant="secondary" onClick={() => game.startOver()}>Start over</Button>
               </form>
               <p className="hint" id="hint">Type the word you played, then tap each tile until it matches your colours.</p>
             </>
@@ -72,6 +74,6 @@ export default function App() {
 
         <Panel game={game} onPick={pick} />
       </main>
-    </>
+    </Paper>
   );
 }

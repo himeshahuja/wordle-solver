@@ -39,8 +39,13 @@ export function SplitChart({ chart }: { chart: Chart | null }) {
     const gap = bw > 6 ? 2 : bw > 3 ? 1 : 0;
     groups.forEach((p, i) => {
       const h = Math.max(1.5, (counts[p] / max) * (H - 4));
-      x.fillStyle = p === chart!.hit ? css('--accent') : p === SOLVED ? css('--green') : css('--bar');
+      x.fillStyle = p === chart!.hit ? css('--spark') : p === SOLVED ? css('--forest') : css('--forest-moss');
       x.fillRect(i * bw, H - h, Math.max(1, bw - gap), h);
+      if (p === chart!.hit) {
+        x.strokeStyle = css('--ink');
+        x.lineWidth = 1;
+        x.strokeRect(i * bw + 0.5, H - h + 0.5, Math.max(1, bw - gap) - 1, h - 1);
+      }
     });
   });
 

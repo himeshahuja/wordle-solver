@@ -161,10 +161,11 @@ Checked against this standard on 2026-12-18.
 
 - **Name:** `wordle-solver` / Wordle Solver everywhere.
 - **Stack and deploy:** React + TypeScript + Vite, Vitest, `deploy.yml`.
+- **Design:** Cardstock & Forest via `src/design/`. Tiles: correct is forest, present is moss with a cardstock dot (so colour is not the only cue), absent is cardstock-deep. The spark is the split-chart bar for the group the guess landed in.
+- **Favicon:** `public/favicon.svg`, redrawn to section 3.
+- **Demo GIF:** `docs/demo.gif` solves VIVID in four guesses.
+- **README:** follows the section 5 template.
 
 **To do**
 
-- [ ] **Design:** not yet on Cardstock & Forest. It uses Bricolage Grotesque and Inter Tight with its own palette. There is no `src/design/` folder and the app is not wrapped in `<Paper>`. Tile colours must still be told apart without colour alone (DESIGN.md §9).
-- [ ] **Favicon:** `public/favicon.svg` exists; redraw it to section 3.
-- [ ] **Demo GIF:** only a still `docs/screenshot.jpg`. Replace it with `docs/demo.gif`.
-- [ ] **README:** sections are What you can do / How it picks a guess / Results / Checked / Development. Rename to Usage / Implementation / Development and move Results and Checked under Implementation as `###`s.
+- Nothing outstanding.

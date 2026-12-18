@@ -1,5 +1,6 @@
 import { type Game, fmt, lex } from '../app/Game';
 import { SplitChart } from './SplitChart';
+import { Button } from '../design';
 
 const SHOW = 40;
 
@@ -51,9 +52,9 @@ export function Panel({ game, onPick }: { game: Game; onPick: (word: string) => 
       </div>
 
       <div className="bench">
-        <button type="button" className="btn" disabled={bench.running} onClick={() => game.runBench()}>
+        <Button type="button" variant="secondary" disabled={bench.running} onClick={() => game.runBench()}>
           {bench.result ? 'Run again' : 'Test on every answer'}
-        </button>
+        </Button>
         {bench.running && <div className="progress"><i style={{ width: `${(bench.progress * 100).toFixed(1)}%` }} /></div>}
         {bench.result && !bench.running && hist && (
           <div>

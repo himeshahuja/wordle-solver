@@ -1,18 +1,31 @@
-# Wordle Solver
+<p align="center">
+  <img src="public/favicon.svg" alt="" width="72">
+</p>
 
-An entropy-based Wordle solver. Each guess is the word whose colours are expected to tell it the most, measured in bits. Watch it solve any answer, or use it on today's puzzle.
+<h1 align="center">Wordle Solver</h1>
 
-**Try it:** https://himeshahuja.github.io/wordle-solver/
+<p align="center">An entropy-based Wordle solver: every guess is the word whose colours should tell it the most.</p>
 
-![Two guesses into solving GODLY: SOARE left 87 answers and CULTY left 6, the split of CULTY's colours is charted with the group it got highlighted, and the next guesses are ranked by bits](docs/screenshot.jpg)
+<p align="center">
+  <a href="https://himeshahuja.github.io/wordle-solver/"><img src="https://img.shields.io/badge/live_demo-open-CDEB3B?style=flat-square&labelColor=1F3D2B" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/React-1F3D2B?style=flat-square" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-1F3D2B?style=flat-square" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Web_Worker-1F3D2B?style=flat-square" alt="Web Worker">
+  <img src="https://img.shields.io/badge/tests-19_passing-3A6B4A?style=flat-square" alt="19 tests passing">
+</p>
 
-## What you can do
+<p align="center">
+  <img src="docs/demo.gif" alt="The solver plays VIVID: SOARE leaves 182 answers, CLINT leaves 10, FUDGY leaves 1, and VIVID wins on the fourth guess while the side panel ranks guesses by bits and charts how each one splits the answers" width="100%">
+</p>
 
-- **Watch it solve:** pick an answer, or hit Random, and watch each guess with the bits it was expected to give and the bits it actually gave. Until you touch anything, it loops through random answers.
+## Usage
+
+- **Watch it solve:** type an answer, or hit **Random**, then **Solve it**. Each guess shows the bits it was expected to give and the bits it actually gave. Until you touch anything, it loops through random answers.
 - **Solve yours:** type the word you played, tap each tile until it matches your colours, and it ranks the best next guesses. Click one to use it.
 - **Test on every answer:** plays all 2,309 possible answers and charts how many guesses each one took.
+- Tiles: forest is in the right place, moss with a dot is in the word elsewhere, and plain tan is not in the word. In the split chart, the group the guess actually landed in is the spark bar.
 
-## How it picks a guess
+## Implementation
 
 A guess's colours sort the answers still possible into groups, one per pattern of greens, yellows and grays (243 patterns). If a guess splits _n_ answers into groups of sizes _s_, seeing its colours is worth, on average,
 
@@ -30,7 +43,7 @@ Repeated letters follow Wordle's rules: greens are settled first, then each yell
 
 The answer list is the original one. If the puzzle uses a word outside it, the solver widens its search to every allowed word once no listed answer fits your colours.
 
-## Results
+### Results
 
 Every one of the 2,309 answers, opening with SOARE (5.89 bits):
 
@@ -49,7 +62,7 @@ Accounting for an immediate win trims the average slightly; the bits do almost a
 
 The best openers by bits: SOARE 5.885, ROATE 5.885, RAISE 5.878, REAST 5.868, RAILE 5.865, SLATE 5.856.
 
-## Checked
+### Checked
 
 `npm test` runs:
 
@@ -77,9 +90,7 @@ npm run build   # production build in dist/
 | `src/solver/bench.ts` | Plays every answer at once, as a tree of positions |
 | `src/solver/worker.ts` | Runs the ranking and the full test off the page's thread |
 | `src/solver/opening.ts` | The first-guess ranking, worked out once (the tests print a new one if it goes stale) |
-| `src/solver/words.ts` | The word lists |
-| `src/app/Game.ts` | The game state: watching, solving yours, and the full test |
-| `src/App.tsx`, `src/components/` | The page |
+| `src/solver/words.ts` |
 
 Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages.
 
